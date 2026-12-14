@@ -20,7 +20,33 @@
 * im also going to give the free users a local model, after they use 3 times or prompt the
 *
 * how to find the data of these classes that i store in the server, [see reqs]
+* so i have uuid, now need to find in memeory 
 * []
+* server needs to find their count from their uuid, needs data associated with it and state to determine 
+* how many messages was sent to me
+* store those two together by class 
+* users sends json, which is index along with numb, nah fi the user knows then he cna get other peopls
+* jawn i dont want that, just give him the rando uuid, then i take that and i find it somehow,
+* how to know how many times he made request 
+* user connects again should be second reuqest, but how i count that, match the end ie count wiht a end
+* match with a socket
+* if(socket == nowipnadport && )
+* for that given socket create something ie hashmap,
+* and on the end i increase the count and store in the map
+* if (socket in this hasmap ){
+    if(socket hashmap vlaue ==3){
+        send diff data
+    }
+    else{
+        req.end(send smae data)
+        incr count++ store in map 
+    }
+}else{
+    create socket in hashmap 
+    and at end count ++ store in value 
+}
+* send whatever its asking for with the user input and  increase count of that at end
+* everytime socket send i check that 
 * what to do after their amount is up?
 * [screen that prompts them with a local private ai model{same system prompt}
 *  or to sign in to have more usage thats it]
