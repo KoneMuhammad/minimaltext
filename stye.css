@@ -1,0 +1,43 @@
+/* style.css */
+body {
+  background: #171a19;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 100px;
+  padding-top: 60px;
+  box-sizing: border-box;
+}
+#output {
+  width: 830px;
+  height: 350px;
+  border: 1px solid #aaa;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+.msg {
+  color: #dde;
+  font: 20px sans-serif;
+  text-transform: uppercase;
+  overflow: hidden;
+  animation: grow 0.4s ease forwards;
+}
+@keyframes grow {
+  from { max-height: 0; opacity: 0; }
+  to { max-height: 200px; opacity: 1; }
+}
+#input {
+  width: 530px;
+  padding: 25px 30px;
+  border-radius: 25px;
+  border: 1px solid #444;
+  background: #222;
+  color: #fff;
+  font-size: 18px;
+}
