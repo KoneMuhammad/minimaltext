@@ -1,11 +1,67 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div id="output"></div>
-  <input id="input" placeholder="Enter text here">
-  <script src="script.js"></script>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <title>Minimal Text</title>
+    <link rel="stylesheet" href="stye.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="App navigation">
+        <a class="brand" href="/" aria-label="Minimal home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.3 4.5h6.15a3.8 3.8 0 0 1 0 7.6H11.2a3.8 3.8 0 1 0 0 7.6h5.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35"/>
+            </svg>
+          </span>
+          <span>minimal</span>
+        </a>
+
+        <div class="sidebar-note">
+          <span class="sidebar-note-icon" aria-hidden="true">✦</span>
+          <p>A thoughtful space for your next question.</p>
+        </div>
+
+        <div class="sidebar-footer">
+          <span class="profile-avatar" aria-hidden="true">M</span>
+          <span class="profile-copy">
+            <strong>Your workspace</strong>
+            <small>AI assistant</small>
+          </span>
+          <span class="profile-more" aria-hidden="true">•••</span>
+        </div>
+      </aside>
+
+      <section class="chat-panel" aria-label="AI chat">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">Minimal Text</p>
+            <h1>New conversation</h1>
+          </div>
+          <div class="connection-status" aria-label="Assistant ready">
+            <span aria-hidden="true"></span>
+            Ready to help
+          </div>
+        </header>
+
+        <div class="conversation">
+          <div id="output" role="log" aria-live="polite" aria-label="Assistant responses"></div>
+        </div>
+
+        <div class="composer">
+          <label class="sr-only" for="input">Talk</label>
+          <div class="input-shell">
+            <span class="prompt-icon" aria-hidden="true">✦</span>
+            <input id="input" autocomplete="off" placeholder="Message Minimal AI…">
+            <span class="send-hint" aria-hidden="true">↵</span>
+          </div>
+          <p class="composer-note">Press <kbd>Enter</kbd> to send</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
 </html>
