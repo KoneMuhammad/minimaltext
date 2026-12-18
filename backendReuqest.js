@@ -1,4 +1,5 @@
 const backend = 'http://127.0.0.1:3000'
+const routeEm = "RoutEm"
 
 async function makeRequest() {
   const id = localStorage.getItem('uid')
@@ -18,5 +19,11 @@ async function makeRequest() {
 
 
 async function show() {
-  document.getElementById('output').textContent = await makeRequest()
+  const text = await makeRequest()
+  if (text == routeEm) {
+    window.location.href = "loginScreen.html";
+  } else {
+    document.getElementById('output').textContent = await makeRequest()
+  }
 }
+
