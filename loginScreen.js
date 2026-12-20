@@ -14,6 +14,13 @@ function setRamOptionsDisabled(disabled) {
     option.disabled = disabled
   })
 }
+ramOptions.forEach(option => {
+  option.addEventListener('click', () => {
+    requestLocalModel(option.dataset.ram)
+    setRamOptionsDisabled(true)
+  })
+})
+
 
 function openRamDialog() {
   ramStatus.textContent = ''
@@ -21,6 +28,7 @@ function openRamDialog() {
   button.addEventListener('click', (event) => {
     ramDialog.showModal()
   })
+
 }
 
 function closeRamDialog() {
@@ -28,14 +36,32 @@ function closeRamDialog() {
 }
 
 async function requestLocalModel(ram) {
-  if (submitting) return
-
-  submitting = true
-  setRamOptionsDisabled(true)
   ramStatus.className = 'ram-status is-pending'
   ramStatus.textContent = `Requesting a model for ${ram} GB of RAM…`
 
   try {
+    let model
+    switch (Number(ram)) {
+      case 4:
+        model = 'HuggingFace/model-for-4gb'
+        break
+
+      case 8:
+        model = 'HuggingFace/model-for-8gb'
+        break
+
+      case 16:
+        model = 'HuggingFace/model-for-16gb'
+        break
+
+      case 32:
+        model = 'HuggingFace/model-for-32gb'
+        break
+
+      case 64:
+        model = 'HuggingFace/model-for-64gb'
+        break
+    }
     const response = await fetch(localModelEndpoint, {
       method: 'POST',
       headers: {
