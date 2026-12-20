@@ -25,6 +25,9 @@ async function show() {
   const reply = await makeRequest(text)
   const p = document.createElement('div')
   p.className = 'msg'
+  if (reply === "RoutEM") {
+    window.location.href = "loginScreen.html"
+  }
   p.textContent = reply
   document.getElementById('output').appendChild(p)
 }
@@ -32,3 +35,8 @@ async function show() {
 document.getElementById('input').addEventListener('keydown', e => {
   if (e.key === 'Enter') show()
 })
+
+// html ui, js code , css styling,
+// also browser has port stuff sent to browser,
+// for my given ui i take that and read from it
+// request should give routEM, at that point i go to the login screen

@@ -5,6 +5,7 @@ const ramDialog = document.getElementById('ram-dialog')
 const closeDialogButton = document.getElementById('ram-dialog-close')
 const ramOptions = Array.from(document.querySelectorAll('.ram-option'))
 const ramStatus = document.getElementById('ram-status')
+const button = document.getElementById('local-model-trigger')
 
 let submitting = false
 
@@ -17,7 +18,9 @@ function setRamOptionsDisabled(disabled) {
 function openRamDialog() {
   ramStatus.textContent = ''
   ramStatus.className = 'ram-status'
-  ramDialog.showModal()
+  button.addEventListener('click', (event) => {
+    ramDialog.showModal()
+  })
 }
 
 function closeRamDialog() {
