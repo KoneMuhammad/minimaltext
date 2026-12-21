@@ -16,7 +16,6 @@ function setRamOptionsDisabled(disabled) {
 ramOptions.forEach(option => {
   option.addEventListener('click', () => {
     requestLocalModel(option.dataset.ram)
-    setRamOptionsDisabled(true)
   })
 })
 
@@ -35,31 +34,11 @@ function closeRamDialog() {
 }
 
 async function requestLocalModel(ram) {
+  setRamOptionsDisabled(true)
   ramStatus.className = 'ram-status is-pending'
   ramStatus.textContent = `Requesting a model for ${ram} GB of RAM…`
 
-  let model
-  switch (Number(ram)) {
-    case 4: // Qwen3 0.6B Q8_0, 639 MB
-      model = 'https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q8_0.gguf';
-      break;
-
-    case 8: // Qwen3 1.7B Q8_0, 1.83 GB
-      model = 'https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q8_0.gguf';
-      break;
-
-    case 16: // Qwen3 4B Q6_K, 3.31 GB
-      model = 'https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q6_K.gguf';
-      break;
-
-    case 32: // Qwen3 14B Q6_K, 12.1 GB
-      model = 'https://huggingface.co/unsloth/Qwen3-14B-GGUF/resolve/main/Qwen3-14B-Q6_K.gguf';
-      break;
-    case 64:
-      model = 'HuggingFace/model-for-64gb'
-      break
-  }
-
-  window.location.href = model
+  sessionStorage.setItem('wentToDownload', '1')
+  window.location.href = `index.html?ramCount=${ram}`;
 }
 
