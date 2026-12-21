@@ -38,7 +38,7 @@ async function requestLocalModel(ram) {
   ramStatus.className = 'ram-status is-pending'
   ramStatus.textContent = `Requesting a model for ${ram} GB of RAM…`
 
-  sessionStorage.setItem('wentToDownload', '1')
+  sessionStorage.setItem('wentToDownload', true)
   window.location.href = `index.html?ramCount=${ram}`;
 }
-
+openRamDialog()

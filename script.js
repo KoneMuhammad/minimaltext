@@ -2,6 +2,8 @@ let wllama
 const messages = [];
 
 if (sessionStorage.getItem('wentToDownload')) {
+  console.log(sessionStorage.getItem('wentToDownload'))
+
   let model = 'https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q8_0.gguf';
 
   const ramCount = new URLSearchParams(location.search).get('ramCount')
@@ -30,7 +32,10 @@ if (sessionStorage.getItem('wentToDownload')) {
   const { default: WasmFromCDN } = await import('@wllama/wllama/esm/wasm-from-cdn.js');
 
   wllama = new Wllama(WasmFromCDN);
+  console.log(wllama)
+  console.log(model)
   await wllama.loadModelFromUrl(model);
+  console.log(model)
 }
 
 async function chat() {
@@ -56,7 +61,7 @@ async function chat() {
 }
 
 
-const backend = 'http://127.0.0.1:3000'
+const backend = 'http://127.0.0.1:3000/firstTime'
 let reply
 
 async function makeRequest(text) {
@@ -83,10 +88,11 @@ async function show() {
   reply = await makeRequest(text)
   const p = document.createElement('div')
   p.className = 'msg'
-  if (reply === "RoutEM") {
+  if (reply === "RoutEm") {
     window.location.href = "loginScreen.html"
+  } else {
+    p.textContent = reply
   }
-  p.textContent = reply
   document.getElementById('output').appendChild(p)
 }
 
